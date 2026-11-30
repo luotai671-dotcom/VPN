@@ -27,6 +27,31 @@ ${articles.map(a => `    <a href="/blog/${a.slug}">【${a.categoryName}】${a.ti
   </div>
 `;
 
+const postsSitemapSection = `
+  <h2>2026 翻墙软件、协议技术与价格选型专题库 (1 枢纽 + 8 篇深度长文)</h2>
+  <div class="article-links">
+    <a href="/vpn-software-guide.html">【聚合枢纽】2026 翻墙软件与科学上网工具推荐：全平台跨设备客户端选型指南 ↗</a>
+    <a href="/posts/wireguard-vpn-2026.html">【协议实测】WireGuard VPN推荐：2026 年低延迟高速传输协议实测与配置指南 ↗</a>
+    <a href="/posts/openvpn-stealth-vpn-2026.html">【协议实测】OpenVPN 与混淆协议 VPN推荐：2026 年复杂网络环境下如何保持稳定连接 ↗</a>
+    <a href="/posts/ios-mac-apple-vpn.html">【苹果生态】苹果生态 VPN推荐：iPhone、iPad 与 Mac 端原生客户端横评与安装教程 ↗</a>
+    <a href="/posts/windows-android-router-vpn.html">【多端实战】Windows、安卓与路由器 VPN推荐：多设备同时在线与全局代理实战指南 ↗</a>
+    <a href="/posts/cheap-monthly-yearly-vpn.html">【套餐对比】高性价比与便宜VPN推荐：月付、年付套餐及不限流量方案深度对比 ↗</a>
+    <a href="/posts/vpn-coupons-free-trial.html">【优惠福利】2026 VPN优惠码与折扣活动汇总：支持免费试用与 30 天无理由退款的靠谱清单 ↗</a>
+    <a href="/posts/dedicated-ip-low-latency-vpn.html">【专线实测】专线与独立 IP VPN推荐：商业级私有隧道、低延迟游戏与晚高峰抗压实测 ↗</a>
+    <a href="/posts/chatgpt-ai-streaming-vpn.html">【AI 与流媒体】ChatGPT 与流媒体解锁 VPN推荐：AI 工具、TikTok 运营与 Netflix 4K 怎么选？ ↗</a>
+  </div>
+`;
+
+if (!sitemapHtml.includes('2026 翻墙软件、协议技术与价格选型专题库')) {
+  sitemapHtml = sitemapHtml.replace(
+    '<h2>核心导航独立页面</h2>',
+    postsSitemapSection + '\n  <h2>核心导航独立页面</h2>'
+  );
+} else {
+  const postsRegex = /<h2>2026 翻墙软件、协议技术与价格选型专题库[\s\S]*?<\/div>/g;
+  sitemapHtml = sitemapHtml.replace(postsRegex, postsSitemapSection.trim());
+}
+
 if (!sitemapHtml.includes('AI 工具与专属分流独立专题')) {
   sitemapHtml = sitemapHtml.replace(
     '<h2>核心导航独立页面</h2>',
@@ -56,10 +81,22 @@ const today = new Date().toISOString().split('T')[0];
 const siteUrls = [
   // 首页与核心栏目
   { loc: '/', priority: '1.0', changefreq: 'daily' },
+  { loc: '/vpn-software-guide.html', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/vpn.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/streaming.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/devices.html', priority: '0.9', changefreq: 'weekly' },
   { loc: '/security.html', priority: '0.8', changefreq: 'weekly' },
   { loc: '/blog.html', priority: '0.9', changefreq: 'daily' },
+
+  // 8 篇 /posts/ 5 级 SEO 矩阵深度长文
+  { loc: '/posts/wireguard-vpn-2026.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/openvpn-stealth-vpn-2026.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/ios-mac-apple-vpn.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/windows-android-router-vpn.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/cheap-monthly-yearly-vpn.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/vpn-coupons-free-trial.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/dedicated-ip-low-latency-vpn.html', priority: '0.8', changefreq: 'weekly' },
+  { loc: '/posts/chatgpt-ai-streaming-vpn.html', priority: '0.8', changefreq: 'weekly' },
 
   // AI 独立专题体系
   { loc: '/ai-tools', priority: '0.95', changefreq: 'weekly' },
